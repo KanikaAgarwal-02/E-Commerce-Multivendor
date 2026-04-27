@@ -1,0 +1,23 @@
+import express from "express"
+
+import {
+  registerUser,
+  loginUser,
+  getProfile
+} from "../controllers/auth.controller.js"
+
+import { protect } from "../middleware/auth.middleware.js"
+import {
+  validateRegister,
+  validateLogin
+} from "../middleware/validate.middleware.js"
+
+const router = express.Router()
+
+router.post("/register", validateRegister, registerUser)
+
+router.post("/login", validateLogin, loginUser)
+
+router.get("/profile", protect, getProfile)
+
+export default router

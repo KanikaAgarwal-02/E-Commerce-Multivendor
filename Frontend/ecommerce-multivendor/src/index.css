@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@tailwind utilities;
+
+
+/* 🔥 Apple UI Components */
+.apple-card {
+  @apply bg-white/70 backdrop-blur-xl p-6 rounded-2xl 
+  border border-white/40 
+  shadow-[0_8px_30px_rgba(0,0,0,0.05)] 
+  transition duration-300 
+  hover:shadow-[0_12px_40px_rgba(0,0,0,0.1)]
+  hover:-translate-y-1;
+}
+
+.apple-title {
+  @apply text-lg font-semibold text-gray-800 mb-4;
+}
+
+@layer base {
+  body {
+    @apply bg-gray-50;
+  }
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% }
+  100% { background-position: 200% }
+}
+
+.animate-gradient {
+  background-size: 200% auto;
+  animation: gradientMove 4s linear infinite;
+}
+
+/* Animation use:
+<div className="animate-fadeIn">
+<div className="animate-scaleIn"> */
